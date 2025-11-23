@@ -1,25 +1,58 @@
-/* Global */
+/* --------------------------- */
+/* Light / Dark Theme Variables */
+/* --------------------------- */
 :root {
-  font-family: system-ui, Arial, sans-serif;
-  color: #222;
-  background: #ffffff;
+  --bg: #f5f5f5;
+  --text: #222;
+  --card-bg: #ffffff;
+  --border: #ccc;
+  --thumb-bg: #fff;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+.app-root.dark {
+  --bg: #1e1e1e;
+  --text: #e5e5e5;
+  --card-bg: #2c2c2c;
+  --border: #555;
+  --thumb-bg: #3a3a3a;
+  --shadow: rgba(255, 255, 255, 0.05);
+}
+
+/* Global */
+body {
+  margin: 0;
 }
 
 .app-root {
-  display: flex;
-  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
   min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 /* Header */
 .app-header {
-  background: #fff;
-  border-bottom: 1px solid #ddd;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
   padding: 1.5rem;
   text-align: center;
+  position: relative;
 }
 
-/* Layout */
+.dark-toggle {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: var(--thumb-bg);
+  color: var(--text);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Content Layout */
 .main-content {
   max-width: 900px;
   margin: 2rem auto;
@@ -31,64 +64,92 @@
 
 /* Cards */
 .card {
-  background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  padding: 1rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
 }
 
-/* Form */
-.project-form {
-  display: flex;
-  flex-direction: column;
+/* Form Row (aligned fields) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
   gap: 1rem;
+  align-items: end;
+}
+
+input,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem;
+  background: var(--thumb-bg);
+  color: var(--text);
+  width: 300px;
+}
+
+.add-btn {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--thumb-bg);
+  color: var(--text);
+}
+
+button:hover {
+  background: var(--border);
+  color: var(--card-bg);
+}
+
+/* Search */
+.search-wrapper input {
+  width: 100%;
+}
+
+/* Project List */
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .project-form label {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  width: 100%;
 }
 
-input,
-textarea {
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 0.5rem;
-}
 
-button {
-  width: 200px;
-  padding: 1rem;
-  border-radius: 5px;
-  border: 1px solid #333;
-  background: #fff;
-  cursor: pointer;
-}
-
-/* Search Bar */
-.search-wrapper input {
-  width: 80%;
-  padding: 1rem;
-}
-
-/* Project List */
-.project-list {
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
+/* Styled Project Items */
 .project-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
+  padding: 1rem;
+  background: var(--card-bg);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Responsive */
+.project-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.empty-state {
+  color: var(--text);
+  font-style: italic;
+}
+
+/* Mobile Layout */
 @media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .add-btn {
+    width: 100%;
+  }
+
   .project-item {
-    align-items: center;
+    text-align: center;
   }
 }

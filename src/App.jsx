@@ -7,11 +7,13 @@ import "./App.css";
 const initialProjects = [
   { id: 1, title: "Project 1", description: "Description of the project" },
   { id: 2, title: "Project 2", description: "Description of the project" },
+  { id: 3, title: "Project 3", description: "Description of the project" },
 ];
 
 function App() {
   const [projects, setProjects] = useState(initialProjects);
   const [searchTerm, setSearchTerm] = useState("");
+  const [darkMode, setDarkMode] = useState(false);
 
   function handleAddProject(newProject) {
     setProjects([...projects, { id: Date.now(), ...newProject }]);
@@ -22,9 +24,16 @@ function App() {
   );
 
   return (
-    <div className="app-root">
+    <div className={darkMode ? "app-root dark" : "app-root"}>
       <header className="app-header">
         <h1>Personal Project Showcase App</h1>
+
+        <button
+          className="dark-toggle"
+          onClick={() => setDarkMode((prev) => !prev)}
+        >
+          {darkMode ? "Light Mode" : "Dark Mode"}
+        </button>
       </header>
 
       <main className="main-content">
